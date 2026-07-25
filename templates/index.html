@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educational Port Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app">
+    <!-- Disclaimer -->
+    <div class="disclaimer" role="alert">
+      <span class="disclaimer-icon">!</span>
+      <p><strong>For educational and authorized testing only.</strong> Only scan systems you own or have explicit permission to test.</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <div>
+          <h1>Educational Port Scanner</h1>
+          <p class="subtitle">Probe common TCP ports on a host you control</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scan form -->
+    <section class="scan-card">
+      <form id="scan-form" class="scan-form">
+        <div class="input-group">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="input-icon">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <input
+            type="text"
+            id="target"
+            name="target"
+            placeholder="Enter IP address or domain (e.g. 127.0.0.1 or example.com)"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+        </div>
+        <button type="submit" id="scan-btn" class="scan-btn">
+          <span class="btn-label">Scan</span>
+          <span class="btn-spinner" hidden></span>
+        </button>
+      </form>
+      <p id="error-msg" class="error-msg" hidden></p>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="results" hidden>
+      <div class="results-header">
+        <div>
+          <h2>Scan Results</h2>
+          <p class="target-label">Target: <span id="target-display" class="mono"></span></p>
+        </div>
+        <div class="summary">
+          <div class="summary-pill open">
+            <span class="summary-count" id="open-count">0</span>
+            <span class="summary-label">Open</span>
+          </div>
+          <div class="summary-pill closed">
+            <span class="summary-count" id="closed-count">0</span>
+            <span class="summary-label">Closed</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="port-grid" class="port-grid"></div>
+    </section>
+
+    <!-- Empty state -->
+    <section id="empty-state" class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon">
+        <rect x="2" y="2" width="20" height="8" rx="2" />
+        <rect x="2" y="14" width="20" height="8" rx="2" />
+        <line x1="6" y1="6" x2="6.01" y2="6" />
+        <line x1="6" y1="18" x2="6.01" y2="18" />
+      </svg>
+      <p>Enter a target above to begin scanning ports 21, 22, 80, and 443.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Scans TCP ports 21 (FTP), 22 (SSH), 80 (HTTP), 443 (HTTPS). Use responsibly.</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
