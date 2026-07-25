@@ -25,7 +25,7 @@ This tool is for **educational and authorized testing only**. Port scanning syst
 ### Installation
 
 ```bash
-git clone https://github.com/<your-username>/educational-port-scanner.git
+git clone https://github.com/Bashar/educational-port-scanner.git
 cd educational-port-scanner
 pip install -r requirements.txt
 ```
